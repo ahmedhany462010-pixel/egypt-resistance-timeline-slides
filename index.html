@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عباقرة الجيل | دور الإرادة الشعبية في مواجهة الاحتلال البريطاني لمصر (1882م - 1956م)</title>
+    <!-- تحميل خطوط عربية أصيلة من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                        amiri: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF8F3',
+                        bronze: '#8B6B3E',
+                        bronzeDark: '#6A4E29',
+                        charcoal: '#1E1B18',
+                        crimson: '#7C2D12',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* إعدادات أساسية مريحة للعين بطابع أرشيفي تاريخي */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #FAF8F3;
+            color: #1E1B18;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .title-serif {
+            font-family: 'Amiri', serif;
+        }
+
+        /* خلفية ديناميكية ناعمة تتغير في الشريحة الأولى حسب صورة العضو */
+        #dynamic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background: #FAF8F3;
+            transition: background 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* نسيج ورقي خفيف لإحساس الأرشيف التاريخي */
+        #paper-texture {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.35;
+            background-image: radial-gradient(rgba(139, 107, 62, 0.09) 1px, transparent 0);
+            background-size: 26px 26px;
+        }
+
+        /* نظام الشرائح التسع والانتقال السلس */
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1.25rem 5.5rem 1.25rem;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.99);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.55s;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* الكروت الورقية الأنيقة */
+        .history-card {
+            background: rgba(255, 255, 255, 0.96);
+            border-radius: 1.5rem;
+            border: 1px solid rgba(139, 107, 62, 0.22);
+            box-shadow: 0 14px 36px -12px rgba(45, 32, 18, 0.10),
+                        0 4px 12px -4px rgba(45, 32, 18, 0.04);
+            position: relative;
+        }
+
+        .history-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 2rem;
+            left: 2rem;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #8B6B3E, #7C2D12, transparent);
+            border-radius: 9999px;
+            opacity: 0.7;
+        }
+
+        /* تنسيق الخط الزمني النقي باستخدام CSS Grid (بدون SVG نهائياً) */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .timeline-row {
+            display: grid;
+            grid-template-columns: 65px 24px 1fr;
+            gap: 12px;
+            align-items: start;
+        }
+
+        .timeline-date {
+            font-weight: 800;
+            color: #8B6B3E;
+            font-size: 0.9rem;
+            text-align: left;
+            white-space: nowrap;
+            padding-top: 1px;
+        }
+
+        .timeline-track {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            height: 100%;
+        }
+
+        .timeline-dot {
+            width: 13px;
+            height: 13px;
+            border-radius: 9999px;
+            background-color: #8B6B3E;
+            border: 3px solid #FAF8F3;
+            box-shadow: 0 0 0 2px rgba(139, 107, 62, 0.35);
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        .timeline-dot.highlight {
+            background-color: #7C2D12;
+            box-shadow: 0 0 0 3px rgba(124, 45, 18, 0.25);
+        }
+
+        .timeline-dot.victory {
+            background-color: #15803D;
+            box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+        }
+
+        .timeline-line {
+            width: 2px;
+            flex-grow: 1;
+            min-height: 22px;
+            background-color: rgba(139, 107, 62, 0.35);
+            margin: 4px 0;
+        }
+
+        .timeline-content {
+            padding-bottom: 14px;
+            text-align: right;
+        }
+
+        .timeline-row:last-child .timeline-content {
+            padding-bottom: 0;
+        }
+
+        /* حالة النص الفاتح عند اندماج الخلفية الداكنة في الشريحة الأولى */
+        .hero-dark-mode {
+            color: #FAF8F3 !important;
+        }
+        .hero-dark-mode .hero-muted {
+            color: rgba(250, 248, 243, 0.85) !important;
+        }
+        .hero-dark-mode .hero-badge {
+            background: rgba(255, 255, 255, 0.14) !important;
+            color: #FDE68A !important;
+            border-color: rgba(253, 230, 138, 0.35) !important;
+        }
+        .hero-dark-mode .member-btn {
+            background: rgba(255, 255, 255, 0.12) !important;
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            color: #FAF8F3 !important;
+            backdrop-filter: blur(8px);
+        }
+        .hero-dark-mode .member-btn:hover,
+        .hero-dark-mode .member-btn.selected {
+            background: rgba(255, 255, 255, 0.26) !important;
+            border-color: #FDE68A !important;
+        }
+        .hero-dark-mode .supervisor-box {
+            background: rgba(255, 255, 255, 0.11) !important;
+            border-color: rgba(255, 255, 255, 0.26) !important;
+            color: #FAF8F3 !important;
+        }
+        .hero-dark-mode .image-frame {
+            border-color: rgba(255, 255, 255, 0.28) !important;
+            background: rgba(0, 0, 0, 0.28) !important;
+            box-shadow: 0 22px 52px rgba(0, 0, 0, 0.5) !important;
+        }
+
+        /* نقاط التنقل السفلية والجانبية */
+        .dot-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: rgba(139, 107, 62, 0.25);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .dot-btn.active {
+            width: 26px;
+            background: #8B6B3E;
+        }
+        .nav-bar-dark .dot-btn {
+            background: rgba(255, 255, 255, 0.35);
+        }
+        .nav-bar-dark .dot-btn.active {
+            background: #FDE68A;
+        }
+        .nav-bar-dark .nav-btn {
+            background: rgba(255, 255, 255, 0.14);
+            color: #FFFFFF;
+            border-color: rgba(255, 255, 255, 0.28);
+        }
+        .nav-bar-dark .nav-counter {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        /* تخصيص شريط التمرير للشاشات الصغيرة */
+        .slide::-webkit-scrollbar { width: 6px; }
+        .slide::-webkit-scrollbar-track { background: transparent; }
+        .slide::-webkit-scrollbar-thumb { background: rgba(139, 107, 62, 0.28); border-radius: 9999px; }
+    </style>
+</head>
+<body>
+
+    <!-- طبقات الخلفية الديناميكية والنسيج الورقي -->
+    <div id="dynamic-bg"></div>
+    <div id="paper-texture"></div>
+
+    <!-- مؤشر التقدم العلوي -->
+    <div class="fixed top-0 inset-x-0 h-1 z-50 bg-black/5">
+        <div id="progress-bar" class="h-full bg-gradient-to-l from-[#7C2D12] to-[#8B6B3E] transition-all duration-500" style="width: 11.11%;"></div>
+    </div>
+
+    <!-- نقاط التنقل الجانبية (للشاشات الواسعة) -->
+    <nav id="side-dots" class="hidden xl:flex fixed left-6 top-1/2 -translate-y-1/2 z-40 flex-col gap-3 items-center"></nav>
+
+    <!-- حاوية الشرائح التسع كاملة -->
+    <main id="slides-container" class="relative w-full h-screen">
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 1: صفحة التعريف (فريق عباقرة الجيل)            -->
+        <!-- ===================================================== -->
+        <section class="slide active" id="slide-1">
+            <div id="hero-wrapper" class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4 transition-colors duration-500">
+                
+                <!-- القسم الأيمن: اسم الفريق والعنوان والأعضاء -->
+                <div class="lg:col-span-7 space-y-6 text-right">
+                    <div class="space-y-3">
+                        <span class="hero-badge inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-[#8B6B3E]/10 text-[#8B6B3E] border border-[#8B6B3E]/25 transition-colors">
+                            بحث تاريخي موسع • المشروع رقم 8 • فريق عباقرة الجيل
+                        </span>
+                        <h1 class="title-serif text-3xl sm:text-5xl lg:text-[3.3rem] font-bold leading-tight">
+                            دور الإرادة الشعبية في مواجهة الاحتلال البريطاني لمصر
+                        </h1>
+                        <p class="hero-muted text-[#574B3E] text-base sm:text-lg leading-relaxed max-w-2xl font-medium">
+                            دراسة تاريخية تحليلية شاملة تمتد من قبيل الاحتلال البريطاني عام <span class="font-bold">1882م</span> حتى الجلاء الكامل عام <span class="font-bold">1956م</span>.
+                        </p>
+                    </div>
+
+                    <!-- قائمة الطلاب الخمسة -->
+                    <div class="space-y-3">
+                        <h2 class="hero-muted text-xs sm:text-sm font-bold text-[#6B5C4A]">
+                            أعضاء الفريق (مرّر الماوس أو اضغط على الاسم لعرض الصورة)
+                        </h2>
+                        <div id="students-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <!-- تُولَّد الأزرار ديناميكياً عبر JavaScript -->
+                        </div>
+                    </div>
+
+                    <!-- خانة المدرس المشرف -->
+                    <div id="supervisor-card"
+                         role="button"
+                         tabindex="0"
+                         class="supervisor-box p-4 rounded-2xl border border-[#8B6B3E]/30 bg-white/90 backdrop-blur-sm transition-all duration-300 flex items-center justify-between gap-4 cursor-pointer hover:shadow-md">
+                        <div>
+                            <p class="hero-muted text-xs font-bold text-[#8B6B3E] mb-0.5">المدرس المشرف</p>
+                            <p class="text-lg sm:text-xl font-bold">أستاذ محمود عيسي</p>
+                        </div>
+                        <span class="text-xs px-3 py-1.5 rounded-full bg-[#FAF8F3] border border-[#8B6B3E]/25 text-[#8B6B3E] font-bold">
+                            عرض البطاقة
+                        </span>
+                    </div>
+                </div>
+
+                <!-- القسم الأيسر: إطار عرض الصورة -->
+                <div class="lg:col-span-5 flex flex-col items-center justify-center">
+                    <div id="preview-frame" class="image-frame w-full max-w-sm aspect-[3/4] max-h-[460px] rounded-3xl border-2 border-[#8B6B3E]/30 bg-white shadow-xl overflow-hidden flex flex-col items-center justify-center relative transition-all duration-500">
+                        
+                        <img id="member-image"
+                             src=""
+                             alt=""
+                             class="w-full h-full object-cover object-center opacity-0 scale-105 transition-all duration-500 absolute inset-0 pointer-events-none" />
+                        
+                        <div id="image-overlay-caption" class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white opacity-0 transition-opacity duration-500">
+                            <p id="caption-role" class="text-xs text-amber-200 font-semibold"></p>
+                            <p id="caption-name" class="text-xl font-bold"></p>
+                        </div>
+
+                        <!-- النص البديل في حالة عدم وجود صورة -->
+                        <div id="member-placeholder" class="p-8 text-center flex flex-col items-center justify-center gap-4 transition-opacity duration-300">
+                            <div class="w-20 h-20 rounded-full bg-[#FAF8F3] border border-[#8B6B3E]/30 flex items-center justify-center text-[#8B6B3E]">
+                                <svg class="w-10 h-10" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <p id="placeholder-text" class="title-serif text-xl font-bold text-[#8B6B3E]">فريق عباقرة الجيل</p>
+                                <p class="text-sm text-[#6B5C4A] mt-1">مرّر الماوس على أي اسم لعرض صورته</p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 2: المقدمة والسؤال الرئيسي + الخط الزمني       -->
+        <!-- الكارت يمين | الخط الزمني CSS Grid نظيف يسار          -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-2">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت على اليمين -->
+                <div class="lg:col-span-6 history-card p-6 sm:p-8 lg:p-9 space-y-5">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#8B6B3E] text-white font-bold flex items-center justify-center text-sm shadow-sm">2</span>
+                        <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">مقدمة البحث والسؤال الرئيسي</h2>
+                    </div>
+                    <p class="text-[#1E1B18] text-base leading-loose">
+                        لا يُفهم تاريخ مصر الحديث بوصفه سلسلة من القرارات السياسية التي اتخذتها القصور أو القوى الاستعمارية بمعزل عن المجتمع، بل بوصفه صراعاً طويلاً ومتصلاً كانت فيه <strong>الإرادة الشعبية</strong> المحرك الأعمق والأكثر ثباتاً في مسار الأحداث، منذ الاحتلال البريطاني عام <strong>1882م</strong> حتى اتفاقية الجلاء وخروج آخر جندي عام <strong>1956م</strong>.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-relaxed">
+                        تنوّعت أدوات المقاومة بين الوعي الفكري والصحفي، والحركة الطلابية والنقابية، والثورة الشعبية الشاملة، والمقاومة الاقتصادية، وصولاً إلى الكفاح المسلح وكتائب الفدائيين في منطقة القناة.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E] space-y-1.5">
+                        <p class="text-xs font-bold text-[#8B6B3E]">السؤال الرئيسي للبحث</p>
+                        <p class="title-serif text-[#1E1B18] font-bold text-lg sm:text-xl leading-relaxed">
+                            «إلى أي مدى كان للإرادة الشعبية دور في مواجهة الاحتلال البريطاني لمصر منذ قبيل عام 1882م وحتى جلاء القوات البريطانية عام 1956م؟»
+                        </p>
+                    </div>
+                </div>
+
+                <!-- الخط الزمني على اليسار (CSS Grid نقي بدون أي SVG) -->
+                <div class="lg:col-span-6 history-card p-6 sm:p-7">
+                    <h3 class="title-serif text-xl font-bold text-[#8B6B3E] text-center mb-5 border-b border-[#8B6B3E]/15 pb-3">
+                        الخط الزمني لمسيرة الإرادة الشعبية (1876م – 1956م)
+                    </h3>
+
+                    <div class="timeline-list">
+                        <!-- 1876 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date">1876م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">صندوق الدين والمراقبة الثنائية</p>
+                                <p class="text-xs text-[#5E5245]">بداية التدخل الأجنبي المباشر في المالية المصرية</p>
+                            </div>
+                        </div>
+
+                        <!-- 1882 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date text-[#7C2D12]">1882م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">الحركة العرابية والاحتلال البريطاني</p>
+                                <p class="text-xs text-[#5E5245]">ضرب الإسكندرية ومعركة التل الكبير في سبتمبر</p>
+                            </div>
+                        </div>
+
+                        <!-- 1906 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date">1906م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">حادثة دنشواي واستقالة كرومر</p>
+                                <p class="text-xs text-[#5E5245]">انتصار الوعي القومي والصحافة الوطنية بقيادة مصطفى كامل</p>
+                            </div>
+                        </div>
+
+                        <!-- 1919 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date text-[#7C2D12]">1919م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">ثورة 1919 والوحدة الوطنية</p>
+                                <p class="text-xs text-[#5E5245]">التوكيلات الشعبية وشعار الهلال مع الصليب</p>
+                            </div>
+                        </div>
+
+                        <!-- 1920 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date">1920م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">تأسيس بنك مصر</p>
+                                <p class="text-xs text-[#5E5245]">طلعت حرب وانطلاقة الاستقلال الاقتصادي الوطني</p>
+                            </div>
+                        </div>
+
+                        <!-- 1951 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date text-[#7C2D12]">1951م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">إلغاء معاهدة 1936 والكفاح المسلح</p>
+                                <p class="text-xs text-[#5E5245]">تشكيل كتائب الفدائيين وانسحاب العمال في القناة</p>
+                            </div>
+                        </div>
+
+                        <!-- 1952 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date text-[#7C2D12]">1952م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot highlight"></span>
+                                <span class="timeline-line"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-bold text-[#1E1B18]">معركة الإسماعيلية (25 يناير)</p>
+                                <p class="text-xs text-[#5E5245]">صمود الشرطة المصرية الباسلة ثم ثورة 23 يوليو</p>
+                            </div>
+                        </div>
+
+                        <!-- 1956 -->
+                        <div class="timeline-row">
+                            <div class="timeline-date text-[#15803D]">1956م</div>
+                            <div class="timeline-track">
+                                <span class="timeline-dot victory"></span>
+                            </div>
+                            <div class="timeline-content">
+                                <p class="text-sm font-extrabold text-[#15803D]">الجلاء الكامل (18 يونيو)</p>
+                                <p class="text-xs text-[#5E5245]">خروج آخر جندي بريطاني ورفع العلم المصري</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 3: الطالب الأول (1876م - 1882م)               -->
+        <!-- الشكل التوضيحي يمين | الكارت يسار                      -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-3">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الشكل التوضيحي على اليمين (HTML/CSS Cards) -->
+                <div class="lg:col-span-5 order-2 lg:order-1 space-y-3">
+                    <div class="history-card p-5 space-y-3">
+                        <h3 class="text-sm font-bold text-[#8B6B3E] text-center">تصاعد التدخل الأجنبي وصولاً للاحتلال</h3>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E]">
+                            <p class="font-bold text-sm text-[#1E1B18]">1. صندوق الدين (1876م)</p>
+                            <p class="text-xs text-[#5E5245]">خزانة فرعية لتوجيه إيرادات الدولة لسداد الديون الأوروبية.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E]">
+                            <p class="font-bold text-sm text-[#1E1B18]">2. المراقبة الثنائية</p>
+                            <p class="text-xs text-[#5E5245]">مراقب بريطاني للإيرادات ومراقب فرنسي للمصروفات.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border-r-4 border-[#7C2D12]">
+                            <p class="font-bold text-sm text-[#1E1B18]">3. الوزارة المختلطة</p>
+                            <p class="text-xs text-[#5E5245]">إدخال وزيرين أجنبيين في الحكومة المصرية وإضعاف السيادة.</p>
+                        </div>
+                        <div class="text-center text-[#8B6B3E] font-bold text-sm">↓</div>
+                        <div class="p-3.5 rounded-xl bg-[#7C2D12] text-white text-center">
+                            <p class="font-bold text-sm">الحركة العرابية ومعركة التل الكبير (1882م)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الكارت على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 history-card p-6 sm:p-8 lg:p-10 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#8B6B3E] text-white font-bold flex items-center justify-center text-sm shadow-sm">3</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#8B6B3E]">المحور الأول • الطالب الأول</p>
+                            <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">أحوال مصر قبيل الاحتلال البريطاني (1876 – 1882م)</h2>
+                        </div>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        أدى الاعتماد المفرط على القروض الأجنبية في أواخر عهد الخديوي إسماعيل إلى فتح الباب أمام بريطانيا وفرنسا للتدخل المباشر في الإدارة المالية، ففرضت الضرائب الباهظة على الفلاحين والموظفين وتدهورت أوضاع صغار الضباط المصريين بسبب سياسة التمييز.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-loose">
+                        في مواجهة ذلك اندلعت <strong>الحركة العرابية</strong> بقيادة أحمد عرابي وزملائه كحركة وطنية شعبية رفعت شعارات الحرية والدستور ومقاومة الاستبداد. ورغم هزيمة معركة التل الكبير في سبتمبر 1882م بعد ضرب الإسكندرية، فإنها رسّخت وعياً وطنياً راسخاً رفض الخضوع للاحتلال.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 4: الطالب الثاني (1882م - 1914م)              -->
+        <!-- الكارت يمين | بطاقات الرموز يسار                       -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-4">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت على اليمين -->
+                <div class="lg:col-span-7 history-card p-6 sm:p-8 lg:p-10 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#8B6B3E] text-white font-bold flex items-center justify-center text-sm shadow-sm">4</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#8B6B3E]">المحور الثاني • الطالب الثاني</p>
+                            <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">المقاومة الشعبية المبكرة والوعي القومي (1882 – 1914م)</h2>
+                        </div>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        حاول اللورد كرومر إضعاف الهوية الوطنية عبر التضييق على التعليم والصحافة وتوجيه الاقتصاد نحو تصدير القطن الخام. غير أن جيلاً جديداً من المفكرين أعاد إحياء الروح القومية وتحويل القضية المصرية إلى قضية رأي عام دولي.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-loose">
+                        برزت صحف مثل <strong>«اللواء»</strong> و<strong>«المؤيد»</strong> كمنابر يومية للدفاع عن حقوق المصريين، وبعد وفاة مصطفى كامل عام 1908م واصل <strong>محمد فريد</strong> المسيرة بدعم النقابات العمالية ومدارس الشعب الليلية والتصدي الحاسم لمحاولة مد امتياز قناة السويس.
+                    </p>
+                </div>
+
+                <!-- بطاقات رموز المرحلة على اليسار -->
+                <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <div class="history-card p-4 border-r-4 border-[#8B6B3E]">
+                        <p class="font-bold text-sm text-[#1E1B18]">مصطفى كامل</p>
+                        <p class="text-xs text-[#5E5245] mt-1">قاد الكفاح السياسي والإعلامي دولياً، ورفع شعار: «لا حياة مع اليأس ولا يأس مع الحياة».</p>
+                    </div>
+                    <div class="history-card p-4 border-r-4 border-[#8B6B3E]">
+                        <p class="font-bold text-sm text-[#1E1B18]">الصحافة الوطنية</p>
+                        <p class="text-xs text-[#5E5245] mt-1">صحف «اللواء» و«المؤيد» كشفت انتهاكات الاحتلال وغرست الوعي الوطني.</p>
+                    </div>
+                    <div class="history-card p-4 border-r-4 border-[#7C2D12]">
+                        <p class="font-bold text-sm text-[#7C2D12]">حادثة دنشواي (1906م)</p>
+                        <p class="text-xs text-[#5E5245] mt-1">استثمارها دولياً هزّ الرأي العام الأوروبي وأدى إلى استقالة اللورد كرومر (1907م).</p>
+                    </div>
+                    <div class="history-card p-4 border-r-4 border-[#1E1B18]">
+                        <p class="font-bold text-sm text-[#1E1B18]">محمد فريد وقناة السويس (1910م)</p>
+                        <p class="text-xs text-[#5E5245] mt-1">إفشال مشروع مد امتياز شركة قناة السويس أربعين عاماً إضافية.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 5: الطالب الثالث (ثورة 1919م)                  -->
+        <!-- الركائز يمين | الكارت يسار                             -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-5">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- تصميم بصري نظيف على اليمين -->
+                <div class="lg:col-span-5 order-2 lg:order-1 history-card p-6 space-y-3">
+                    <h3 class="title-serif text-lg font-bold text-[#8B6B3E] text-center pb-2 border-b border-[#8B6B3E]/15">ركائز ونتائج ثورة 1919م</h3>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20">
+                            <p class="font-bold text-sm text-[#1E1B18]">التوكيلات الشعبية</p>
+                            <p class="text-xs text-[#5E5245]">استفتاء شعبي عام منح الوفد المصري بقيادة سعد زغلول شرعية التمثيل.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20">
+                            <p class="font-bold text-sm text-[#1E1B18]">مشاركة المرأة المصرية</p>
+                            <p class="text-xs text-[#5E5245]">خروج النساء لأول مرة في مظاهرات منظمة بقيادة هدى شعراوي وصفية زغلول.</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-[#7C2D12]/5 border-r-4 border-[#7C2D12]">
+                            <p class="font-bold text-sm text-[#7C2D12]">الهلال والصليب (الوحدة الوطنية)</p>
+                            <p class="text-xs text-[#5E5245]">أحبط المصريون سياسة «فرق تسد» بشعار: «الدين لله والوطن للجميع».</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-green-50 border-r-4 border-green-700">
+                            <p class="font-bold text-sm text-green-800">تصريح 28 فبراير 1922 ودستور 1923</p>
+                            <p class="text-xs text-[#4A433B]">إلغاء الحماية البريطانية وبدء الحياة البرلمانية والدستورية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- الكارت على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 history-card p-6 sm:p-8 lg:p-10 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#7C2D12] text-white font-bold flex items-center justify-center text-sm shadow-sm">5</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#8B6B3E]">المحور الثالث • الطالب الثالث</p>
+                            <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">الوحدة الوطنية وثورة 1919م</h2>
+                        </div>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        أعلنت بريطانيا الحماية عام 1914م وفرضت الأحكام العرفية والتجنيد القسري، فاختمرت روح الثورة. ومع رفض بريطانيا سفر الوفد لباريس واعتقال <strong>سعد زغلول</strong> ورفاقه ونفيهم إلى مالطا في 8 مارس 1919م، انفجرت ثورة شعبية شاملة في القاهرة والأقاليم.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-loose">
+                        تجسدت أروع صور الوحدة الوطنية بين المسلمين والأقباط في الأزهر والكنيسة المرقسية، وأجبرت الإضرابات الشاملة والوعي الشعبي بريطانيا على الإفراج عن الوفد وإصدار تصريح 28 فبراير 1922م ثم دستور 1923م.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 6: الطالب الرابع (المقاومة الاقتصادية)         -->
+        <!-- الكارت يمين | بطاقات بنك مصر يسار                      -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-6">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- الكارت على اليمين -->
+                <div class="lg:col-span-7 history-card p-6 sm:p-8 lg:p-10 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#8B6B3E] text-white font-bold flex items-center justify-center text-sm shadow-sm">6</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#8B6B3E]">المحور الرابع • الطالب الرابع</p>
+                            <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">المقاومة الاقتصادية ومشروع طلعت حرب</h2>
+                        </div>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        أدرك المصريون أن الاستقلال السياسي يظل هشاً دون استقلال اقتصادي يكسر احتكار المصارف والشركات الأجنبية. فأسس الاقتصادي الوطني <strong>طلعت حرب</strong> عام <strong>1920م</strong> مشروع <strong>بنك مصر</strong> برأس مال مصري بالكامل وإدارة عربية خالصة.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-loose">
+                        وتكامل البناء الوطني مع سلاح <strong>المقاطعة الاقتصادية</strong> للبضائع والبنوك البريطانية وسحب الودائع لإيداعها في بنك مصر، فأثبت المصريون عملياً قدرتهم على التصنيع والنهضة.
+                    </p>
+                </div>
+
+                <!-- بطاقات شركات بنك مصر والمقاطعة على اليسار -->
+                <div class="lg:col-span-5 history-card p-6 space-y-4">
+                    <div class="text-center border-b border-[#8B6B3E]/15 pb-3">
+                        <h3 class="title-serif text-xl font-bold text-[#8B6B3E]">بنك مصر (1920م) وشركاته الوطنية</h3>
+                        <p class="text-xs text-[#5E5245] mt-0.5">«قرش المصري يبني اقتصاد مصر»</p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-center">
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20 font-bold text-xs sm:text-sm text-[#1E1B18]">مصر للغزل والنسيج</div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20 font-bold text-xs sm:text-sm text-[#1E1B18]">مصر للطيران</div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20 font-bold text-xs sm:text-sm text-[#1E1B18]">مصر للتأمين</div>
+                        <div class="p-3.5 rounded-xl bg-[#FAF8F3] border border-[#8B6B3E]/20 font-bold text-xs sm:text-sm text-[#1E1B18]">استوديو مصر</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-[#8B6B3E]/10 border border-[#8B6B3E]/25 text-center">
+                        <p class="text-xs font-bold text-[#6A4E29]">المقاطعة الاقتصادية للبضائع والبنوك البريطانية</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 7: الطالب الخامس (الكفاح المسلح في القناة)     -->
+        <!-- محطات القناة يمين | الكارت يسار                        -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-7">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-center my-auto py-4">
+                
+                <!-- محطات القناة على اليمين -->
+                <div class="lg:col-span-5 order-2 lg:order-1 history-card p-6 space-y-3">
+                    <h3 class="title-serif text-lg font-bold text-[#7C2D12] text-center pb-2 border-b border-[#8B6B3E]/15">محطات النضال في القناة (1951 – 1956م)</h3>
+                    <div class="p-3 rounded-xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E]">
+                        <p class="font-bold text-xs sm:text-sm text-[#1E1B18]">أكتوبر 1951م: إلغاء معاهدة 1936</p>
+                        <p class="text-xs text-[#5E5245]">انطلاق كتائب الفدائيين لمهاجمة المعسكرات البريطانية.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E]">
+                        <p class="font-bold text-xs sm:text-sm text-[#1E1B18]">انسحاب العمال المصريين</p>
+                        <p class="text-xs text-[#5E5245]">شلّل إداري ولوجستي أرهق القاعدة البريطانية.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#7C2D12]/5 border-r-4 border-[#7C2D12]">
+                        <p class="font-bold text-xs sm:text-sm text-[#7C2D12]">25 يناير 1952م: معركة الإسماعيلية</p>
+                        <p class="text-xs text-[#5E5245]">صمود جنود الشرطة المصرية البواسل وتخليد عيد الشرطة.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#FAF8F3] border-r-4 border-[#8B6B3E]">
+                        <p class="font-bold text-xs sm:text-sm text-[#1E1B18]">أكتوبر 1954م: اتفاقية الجلاء</p>
+                        <p class="text-xs text-[#5E5245]">الاتفاق على خروج جميع القوات البريطانية خلال 20 شهراً.</p>
+                    </div>
+                    <div class="p-3 rounded-xl bg-green-700 text-white text-center font-bold text-xs sm:text-sm">
+                        18 يونيو 1956م: رفع العلم المصري والجلاء الكامل
+                    </div>
+                </div>
+
+                <!-- الكارت على اليسار -->
+                <div class="lg:col-span-7 order-1 lg:order-2 history-card p-6 sm:p-8 lg:p-10 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#7C2D12] text-white font-bold flex items-center justify-center text-sm shadow-sm">7</span>
+                        <div>
+                            <p class="text-xs font-bold text-[#8B6B3E]">المحور الخامس • الطالب الخامس</p>
+                            <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">الكفاح المسلح وكتائب الفدائيين في القناة (1945 – 1956م)</h2>
+                        </div>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        عقب تعثر المفاوضات السياسية وتصاعد احتجاجات 1946م، أطلق قرار إلغاء معاهدة 1936م في أكتوبر 1951م شرارة الكفاح المسلح الشعبي في مدن القناة، فتدفقت <strong>كتائب الفدائيين</strong> وانسحب عشرات الآلاف من العمال الفنيين من المعسكرات البريطانية.
+                    </p>
+                    <p class="text-[#4A433B] text-sm sm:text-base leading-loose">
+                        وتوِّج هذا النضال بملحمة <strong>معركة الإسماعيلية (25 يناير 1952م)</strong> ثم ثورة 23 يوليو، وصولاً إلى توقيع اتفاقية الجلاء في أكتوبر 1954م وخروج آخر جندي بريطاني من بورسعيد في <strong>18 يونيو 1956م</strong>.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 8: الخاتمة والملخص الشامل + الجدول المقارن     -->
+        <!-- الكارت يمين | الجدول المقارن يسار                      -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-8">
+            <div class="w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 items-center my-auto py-4">
+                
+                <!-- الكارت على اليمين: الخاتمة -->
+                <div class="lg:col-span-5 history-card p-6 sm:p-8 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-xl bg-[#1E1B18] text-white font-bold flex items-center justify-center text-sm shadow-sm">8</span>
+                        <h2 class="title-serif text-2xl font-bold text-[#1E1B18]">الخاتمة والملخص الشامل</h2>
+                    </div>
+                    <p class="text-[#1E1B18] text-sm sm:text-base leading-loose">
+                        تؤكد هذه الدراسة أن <strong>الإرادة الشعبية</strong> لم تكن مجرد عامل مساعد في مواجهة الاحتلال البريطاني لمصر، بل كانت المحرك الأساسي والحاسم الذي صاغ مسار التحرر الوطني من 1882م وحتى الجلاء الكامل عام 1956م.
+                    </p>
+                    <p class="text-[#4A433B] text-sm leading-loose bg-[#FAF8F3] p-4 rounded-xl border-r-4 border-[#8B6B3E]">
+                        الدرس الأهم هو <strong>تكامل وسائل النضال</strong>؛ فالكلمة الواعية تمهّد للمظاهرة، والوحدة الوطنية تحمي الثورة، والاقتصاد المستقل يدعم القرار السياسي، والتضحية المسلحة تحسم الجلاء عندما تنغلق أبواب التفاوض.
+                    </p>
+                </div>
+
+                <!-- الجدول المقارن على اليسار -->
+                <div class="lg:col-span-7 history-card p-5 sm:p-6">
+                    <h3 class="title-serif text-lg font-bold text-[#8B6B3E] mb-3 text-center">الجدول المقارن لتطور أدوات الإرادة الشعبية</h3>
+                    <div class="overflow-x-auto rounded-xl border border-[#8B6B3E]/25">
+                        <table class="w-full text-right text-xs sm:text-sm">
+                            <thead class="bg-[#8B6B3E] text-white font-bold">
+                                <tr>
+                                    <th class="p-2.5">المرحلة</th>
+                                    <th class="p-2.5">الفترة</th>
+                                    <th class="p-2.5">الأدوات</th>
+                                    <th class="p-2.5">الرموز</th>
+                                    <th class="p-2.5">الأثر التاريخي</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#8B6B3E]/15 bg-white text-[#1E1B18]">
+                                <tr>
+                                    <td class="p-2.5 font-bold">قبيل الاحتلال</td>
+                                    <td class="p-2.5 whitespace-nowrap">1876–1882م</td>
+                                    <td class="p-2.5">الاحتجاج والمطالبة بالدستور</td>
+                                    <td class="p-2.5">أحمد عرابي</td>
+                                    <td class="p-2.5">ترسيخ الوعي الشعبي</td>
+                                </tr>
+                                <tr class="bg-[#FAF8F3]">
+                                    <td class="p-2.5 font-bold">المقاومة المبكرة</td>
+                                    <td class="p-2.5 whitespace-nowrap">1882–1914م</td>
+                                    <td class="p-2.5">الصحافة والنقابات والتعليم</td>
+                                    <td class="p-2.5">مصطفى كامل، محمد فريد</td>
+                                    <td class="p-2.5">استقالة كرومر وإفشال مد الامتياز</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">ثورة 1919م</td>
+                                    <td class="p-2.5 whitespace-nowrap">1919–1923م</td>
+                                    <td class="p-2.5">التوكيلات والوحدة الوطنية</td>
+                                    <td class="p-2.5">سعد زغلول، هدى شعراوي</td>
+                                    <td class="p-2.5">تصريح 28 فبراير ودستور 1923</td>
+                                </tr>
+                                <tr class="bg-[#FAF8F3]">
+                                    <td class="p-2.5 font-bold">المقاومة الاقتصادية</td>
+                                    <td class="p-2.5 whitespace-nowrap">1920م+</td>
+                                    <td class="p-2.5">تأسيس الشركات والمقاطعة</td>
+                                    <td class="p-2.5">طلعت حرب (بنك مصر)</td>
+                                    <td class="p-2.5">كسر الاحتكار الأجنبي</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-2.5 font-bold">كفاح القناة</td>
+                                    <td class="p-2.5 whitespace-nowrap">1945–1956م</td>
+                                    <td class="p-2.5">الفدائيون وانسحاب العمال</td>
+                                    <td class="p-2.5">الشرطة والفدائيون</td>
+                                    <td class="p-2.5">اتفاقية الجلاء وخروج الاحتلال</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ===================================================== -->
+        <!-- الشريحة 9: المصادر والمراجع (كارت في المنتصف فقط)      -->
+        <!-- ===================================================== -->
+        <section class="slide" id="slide-9">
+            <div class="w-full max-w-3xl mx-auto my-auto py-4">
+                <div class="history-card p-8 sm:p-10 space-y-6 text-right">
+                    <div class="text-center space-y-2 border-b border-[#8B6B3E]/20 pb-5">
+                        <span class="inline-block w-10 h-10 rounded-2xl bg-[#8B6B3E] text-white font-bold leading-10 text-base shadow-sm">9</span>
+                        <h2 class="title-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">المصادر والمراجع</h2>
+                    </div>
+
+                    <ul class="space-y-4 text-[#1E1B18] text-sm sm:text-base leading-relaxed">
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B6B3E] mt-2 shrink-0"></span>
+                            <span><strong>أوراق المشروع البحثي (التاريخ - الصف الثاني / البكالوريا):</strong> المشروع رقم 8 «إلى أي مدى كان للإرادة الشعبية دور في مواجهة الاحتلال البريطاني؟» وتوزيع أدوار الطلاب الخمسة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B6B3E] mt-2 shrink-0"></span>
+                            <span><strong>عبد الرحمن الرافعي:</strong> الثورة العرابية والاحتلال الإنجليزي، مصطفى كامل باعث الحركة الوطنية، وثورة سنة 1919م، دار المعارف، القاهرة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B6B3E] mt-2 shrink-0"></span>
+                            <span><strong>طارق البشري:</strong> المسلمون والأقباط في إطار الجماعة الوطنية، دار الشروق، القاهرة.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B6B3E] mt-2 shrink-0"></span>
+                            <span><strong>طلعت حرب ووثائق بنك مصر:</strong> السجلات التاريخية لتأسيس بنك مصر وشركاته الوطنية عام 1920م ودورها في دعم الاقتصاد الوطني.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="w-2.5 h-2.5 rounded-full bg-[#8B6B3E] mt-2 shrink-0"></span>
+                            <span><strong>لطيفة محمد سالم:</strong> مصر في الحرب العالمية الأولى، وحرب القناة 1951-1952م، الهيئة المصرية العامة للكتاب، القاهرة.</span>
+                        </li>
+                    </ul>
+
+                    <div class="p-4 rounded-2xl bg-[#FAF8F3] border border-[#8B6B3E]/25 mt-4">
+                        <p class="text-xs font-bold text-[#8B6B3E] mb-1">إقرار استخدام الذكاء الاصطناعي</p>
+                        <p class="text-sm text-[#4A433B] leading-relaxed">
+                            تم استعمال الذكاء الاصطناعي في صياغة البحث وتنظيمه وتنسيقه، وتدقيق الأخطاء الإملائية والنحوية.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- شريط التنقل السفلي -->
+    <footer id="nav-bar" class="fixed bottom-4 inset-x-0 z-50 flex items-center justify-center px-4 pointer-events-none">
+        <div class="pointer-events-auto flex items-center gap-3 sm:gap-5 px-4 py-2.5 rounded-full bg-white/90 backdrop-blur-md shadow-lg border border-[#8B6B3E]/25 transition-all duration-500">
+            
+            <button id="prev-btn" class="nav-btn px-4 py-1.5 rounded-full text-sm font-bold border border-[#8B6B3E]/30 bg-white hover:bg-[#FAF8F3] text-[#8B6B3E] transition disabled:opacity-40 disabled:cursor-not-allowed">
+                السابق
+            </button>
+
+            <div id="dots-container" class="hidden sm:flex items-center gap-2"></div>
+
+            <span id="slide-counter" class="nav-counter text-sm font-bold text-[#4A433B] min-w-[44px] text-center">1 / 9</span>
+
+            <button id="next-btn" class="nav-btn px-4 py-1.5 rounded-full text-sm font-bold border border-[#8B6B3E] bg-[#8B6B3E] hover:bg-[#6A4E29] text-white transition disabled:opacity-40 disabled:cursor-not-allowed">
+                التالي
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * ==========================================================
+         * بيانات أعضاء فريق "عباقرة الجيل" والمدرس المشرف
+         * ==========================================================
+         */
+        const students = [
+            {
+                id: 'ahmed-hany',
+                name: 'أحمد هاني',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: 'AhmedHany.jpg',
+                bgGradient: 'linear-gradient(135deg, #DDE2E7 0%, #C4CDD6 50%, #AEB8C2 100%)',
+                isDark: false
+            },
+            {
+                id: 'ahmed-yasser',
+                name: 'أحمد ياسر',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: 'AhmedYasser.jpeg',
+                bgGradient: 'radial-gradient(circle at 25% 25%, #7A5C36 0%, #4A3723 50%, #261D14 100%)',
+                isDark: true
+            },
+            {
+                id: 'ahmed-ehab',
+                name: 'أحمد إيهاب',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة طالب أحمد إيهاب',
+                bgGradient: '#FAF8F3',
+                isDark: false
+            },
+            {
+                id: 'abdelrahman-sherif',
+                name: 'عبد الرحمن شريف',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة طالب عبد الرحمن شريف',
+                bgGradient: '#FAF8F3',
+                isDark: false
+            },
+            {
+                id: 'hussein-ibrahim',
+                name: 'حسين إبراهيم',
+                role: 'طالب • فريق عباقرة الجيل',
+                image: '',
+                placeholder: 'صورة طالب حسين إبراهيم',
+                bgGradient: '#FAF8F3',
+                isDark: false
+            }
+        ];
+
+        const supervisor = {
+            id: 'mahmoud-essa',
+            name: 'أستاذ محمود عيسي',
+            role: 'المدرس المشرف على البحث',
+            image: '',
+            placeholder: 'صورة أستاذ محمود عيسي',
+            bgGradient: '#FAF8F3',
+            isDark: false
+        };
+
+        const studentsGrid = document.getElementById('students-grid');
+        const supervisorCard = document.getElementById('supervisor-card');
+        const dynamicBg = document.getElementById('dynamic-bg');
+        const heroWrapper = document.getElementById('hero-wrapper');
+        const navBar = document.getElementById('nav-bar');
+        const memberImage = document.getElementById('member-image');
+        const memberPlaceholder = document.getElementById('member-placeholder');
+        const placeholderText = document.getElementById('placeholder-text');
+        const imageOverlayCaption = document.getElementById('image-overlay-caption');
+        const captionRole = document.getElementById('caption-role');
+        const captionName = document.getElementById('caption-name');
+
+        let activeMemberId = null;
+
+        function showMember(member) {
+            activeMemberId = member.id;
+            document.querySelectorAll('.member-btn').forEach(btn => {
+                btn.classList.toggle('selected', btn.dataset.id === member.id);
+            });
+
+            if (member.image) {
+                memberImage.src = member.image;
+                memberImage.alt = member.name;
+                memberImage.onload = () => {
+                    memberImage.classList.remove('opacity-0', 'scale-105');
+                    memberImage.classList.add('opacity-100', 'scale-100');
+                    memberPlaceholder.classList.add('opacity-0');
+                    imageOverlayCaption.classList.remove('opacity-0');
+                };
+                memberImage.onerror = () => showPlaceholderOnly(member);
+
+                captionRole.textContent = member.role;
+                captionName.textContent = member.name;
+
+                if (currentSlide === 0) {
+                    dynamicBg.style.background = member.bgGradient;
+                    toggleDarkUI(member.isDark);
+                }
+            } else {
+                showPlaceholderOnly(member);
+            }
+        }
+
+        function showPlaceholderOnly(member) {
+            memberImage.classList.add('opacity-0', 'scale-105');
+            memberImage.classList.remove('opacity-100', 'scale-100');
+            imageOverlayCaption.classList.add('opacity-0');
+            memberPlaceholder.classList.remove('opacity-0');
+            placeholderText.textContent = member.placeholder || `صورة ${member.name}`;
+
+            dynamicBg.style.background = '#FAF8F3';
+            toggleDarkUI(false);
+        }
+
+        function toggleDarkUI(isDark) {
+            heroWrapper.classList.toggle('hero-dark-mode', isDark);
+            navBar.firstElementChild.classList.toggle('nav-bar-dark', isDark);
+            if (isDark) {
+                navBar.firstElementChild.style.background = 'rgba(28, 22, 18, 0.55)';
+                navBar.firstElementChild.style.borderColor = 'rgba(255, 255, 255, 0.25)';
+            } else {
+                navBar.firstElementChild.style.background = '';
+                navBar.firstElementChild.style.borderColor = '';
+            }
+        }
+
+        students.forEach(student => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.dataset.id = student.id;
+            btn.className = 'member-btn px-4 py-3 rounded-2xl border border-[#8B6B3E]/25 bg-white text-[#1E1B18] font-bold text-sm sm:text-base shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 text-center';
+            btn.textContent = student.name;
+
+            btn.addEventListener('mouseenter', () => showMember(student));
+            btn.addEventListener('click', () => showMember(student));
+            btn.addEventListener('focus', () => showMember(student));
+            studentsGrid.appendChild(btn);
+        });
+
+        supervisorCard.addEventListener('mouseenter', () => showMember(supervisor));
+        supervisorCard.addEventListener('click', () => showMember(supervisor));
+
+        /*
+         * ==========================================================
+         * نظام التنقل بين الشرائح التسع (Slides System)
+         * ==========================================================
+         */
+        const slides = Array.from(document.querySelectorAll('.slide'));
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const slideCounter = document.getElementById('slide-counter');
+        const dotsContainer = document.getElementById('dots-container');
+        const sideDots = document.getElementById('side-dots');
+        const progressBar = document.getElementById('progress-bar');
+        let currentSlide = 0;
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+            dot.setAttribute('aria-label', `الانتقال إلى الشريحة ${idx + 1}`);
+            dot.addEventListener('click', () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+
+            const sideDot = document.createElement('button');
+            sideDot.type = 'button';
+            sideDot.className = 'dot-btn' + (idx === 0 ? ' active' : '');
+            sideDot.setAttribute('aria-label', `الشريحة ${idx + 1}`);
+            sideDot.addEventListener('click', () => goToSlide(idx));
+            sideDots.appendChild(sideDot);
+        });
+
+        function goToSlide(index) {
+            if (index < 0 || index >= slides.length) return;
+
+            slides[currentSlide].classList.remove('active');
+            currentSlide = index;
+            slides[currentSlide].classList.add('active');
+
+            slideCounter.textContent = `${currentSlide + 1} / ${slides.length}`;
+            prevBtn.disabled = currentSlide === 0;
+            nextBtn.disabled = currentSlide === slides.length - 1;
+            progressBar.style.width = `${((currentSlide + 1) / slides.length) * 100}%`;
+
+            document.querySelectorAll('#dots-container .dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+            document.querySelectorAll('#side-dots .dot-btn').forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+
+            if (currentSlide !== 0) {
+                dynamicBg.style.background = '#FAF8F3';
+                toggleDarkUI(false);
+            } else {
+                const currentMember = [...students, supervisor].find(m => m.id === activeMemberId);
+                if (currentMember && currentMember.image && !memberImage.classList.contains('opacity-0')) {
+                    dynamicBg.style.background = currentMember.bgGradient;
+                    toggleDarkUI(currentMember.isDark);
+                }
+            }
+        }
+
+        prevBtn.addEventListener('click', () => goToSlide(currentSlide - 1));
+        nextBtn.addEventListener('click', () => goToSlide(currentSlide + 1));
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') goToSlide(currentSlide + 1);
+            if (e.key === 'ArrowRight') goToSlide(currentSlide - 1);
+        });
+
+        goToSlide(0);
+    </script>
+</body>
+</html>
